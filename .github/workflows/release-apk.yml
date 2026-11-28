@@ -117,13 +117,38 @@ jobs:
       # --------------------------------------------------------
       # BUILD (solo si hay que compilar)
       # --------------------------------------------------------
-      - name: Checkout del código fuente (repo principal)
+      - name: Validar secrets requeridos del pipeline
+        if: steps.decide.outputs.build == 'true'
+        env:
+          S_DK: ${{ secrets.SOURCE_DEPLOY_KEY }}
+          S_KS: ${{ secrets.KEYSTORE_BASE64 }}
+          S_SP: ${{ secrets.KEYSTORE_STORE_PASSWORD }}
+          S_KA: ${{ secrets.KEYSTORE_KEY_ALIAS }}
+          S_KP: ${{ secrets.KEYSTORE_KEY_PASSWORD }}
+          S_GI: ${{ secrets.NEXT_PUBLIC_GOOGLE_CLIENT_ID }}
+          S_SD: ${{ secrets.NEXT_PUBLIC_SENTRY_DSN }}
+        run: |
+          missing=0
+          [ -n "$S_DK" ] || { echo "::error::Falta el secret SOURCE_DEPLOY_KEY (clave privada SSH de la deploy key de solo lectura del repo principal)"; missing=1; }
+          [ -n "$S_KS" ] || { echo "::error::Falta el secret KEYSTORE_BASE64"; missing=1; }
+          [ -n "$S_SP" ] || { echo "::error::Falta el secret KEYSTORE_STORE_PASSWORD"; missing=1; }
+          [ -n "$S_KA" ] || { echo "::error::Falta el secret KEYSTORE_KEY_ALIAS"; missing=1; }
+          [ -n "$S_KP" ] || { echo "::error::Falta el secret KEYSTORE_KEY_PASSWORD"; missing=1; }
+          [ -n "$S_GI" ] || { echo "::error::Falta el secret NEXT_PUBLIC_GOOGLE_CLIENT_ID"; missing=1; }
+          [ -n "$S_SD" ] || { echo "::error::Falta el secret NEXT_PUBLIC_SENTRY_DSN"; missing=1; }
+          [ "$missing" = 0 ] && echo "Todos los secrets del pipeline presentes." || exit 1
+
+      # El repo principal es PRIVADO: se clona con una deploy key SSH de
+      # solo lectura (SOURCE_DEPLOY_KEY). Así el pipeline no depende de PATs
+      # personales — la deploy key no vence y es revocable de forma aislada.
+      - name: Checkout del código fuente (repo principal, deploy key de solo lectura)
         if: steps.decide.outputs.build == 'true'
         uses: actions/checkout@v4
         with:
           repository: ${{ env.SOURCE_REPO }}
           ref: main
           path: source
+          ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}
 
       - name: Sincronía de versión con el repo principal
         if: steps.decide.outputs.build == 'true'

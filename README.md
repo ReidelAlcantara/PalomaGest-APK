@@ -63,7 +63,10 @@ El código fuente vive en el repo principal
 Desde la v4.8.2, cada subida de versión publica la release **sin pasos manuales**:
 el workflow [`.github/workflows/release-apk.yml`](./.github/workflows/release-apk.yml)
 compila la APK firmada y la publica en este repo usando el `GITHUB_TOKEN` efímero
-de Actions — **no depende de ningún token personal**.
+de Actions. El repo principal es **privado**, así que el pipeline lo clona con una
+**deploy key SSH de solo lectura** (`SOURCE_DEPLOY_KEY`) — sin PATs personales que
+puedan vencer o revocarse: la deploy key no expira y se revoca de forma aislada en
+*Settings → Deploy keys* del repo principal.
 
 **Cómo publicar una versión nueva:**
 
@@ -87,7 +90,8 @@ de Actions — **no depende de ningún token personal**.
 - Es **idempotente**: si la release ya existe, termina en verde sin compilar.
 - Si el repo principal no está todavía en esa versión, falla con un error claro
   (imposible publicar una APK desalineada).
-- Secrets requeridos (ya configurados): `KEYSTORE_BASE64`, `KEYSTORE_STORE_PASSWORD`,
+- Secrets requeridos (ya configurados): `SOURCE_DEPLOY_KEY` (deploy key de solo
+  lectura del repo principal), `KEYSTORE_BASE64`, `KEYSTORE_STORE_PASSWORD`,
   `KEYSTORE_KEY_ALIAS`, `KEYSTORE_KEY_PASSWORD`, `NEXT_PUBLIC_GOOGLE_CLIENT_ID`,
   `NEXT_PUBLIC_SENTRY_DSN`. Opcionales: `TELEGRAM_BOT_TOKEN` + `ADMIN_TELEGRAM_ID`
   (alerta de fallos por Telegram, igual que el CI del repo principal) y `RELEASE_PAT`
