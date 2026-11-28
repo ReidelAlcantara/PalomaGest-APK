@@ -49,7 +49,7 @@ Historial completo: [CHANGELOG-APK.md](./CHANGELOG-APK.md)
 
 ## 🔐 Firmas y confianza
 
-- APK firmada (esquema v2/v3) con la keystore propia del proyecto, renovada en la 4.8.1 (la anterior quedó expuesta y se retiró)
+- APK firmada (esquema v2, APK Signature Scheme v2) con la keystore propia del proyecto, renovada en la 4.8.1 (la anterior quedó expuesta y se retiró)
 - Huella del certificado (SHA-256): `2F:16:CA:7B:56:53:0A:75:AF:6B:2C:5F:01:1F:04:FA:96:C5:D7:14:EB:F4:13:84:AE:E5:A0:04:92:EE:7F:2A`
 - Package: `com.ada.palomagest.com` · versionCode 40801 · versionName 4.8.1 · Android 7.0+ (API 24)
 - ⚠️ Viniendo de la 4.2.0 o anterior hay que desinstalar y reinstalar (cambio de firma); desde la 4.8.1 en adelante las actualizaciones son directas e in-app
