@@ -349,8 +349,7 @@ jobs:
             echo "- Asset: \`$APK_NAME\` (SHA-256: \`$APK_SHA256\`)"
             echo "- Fuente compilada: $SOURCE_REPO @ main (versionCode $VERSION_CODE)"
             echo ""
-            echo "La app instalada detecta la actualización vía \`/api/release\` "
-            "(caché ISR de 5 min) y verifica el SHA-256 del asset al descargar."
+            echo "La app instalada detecta la actualización vía \`/api/release\` (caché ISR de 5 min) y verifica el SHA-256 del asset al descargar."
           } >> "$GITHUB_STEP_SUMMARY"
 
       # Alerta por Telegram en fallo (igual que el CI del repo principal).
