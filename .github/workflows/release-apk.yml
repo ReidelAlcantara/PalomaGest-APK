@@ -1,0 +1,346 @@
+# ============================================================
+# RELEASE APK AUTOMÁTICA — PalomaGest
+# ============================================================
+# Compila y publica la APK firmada en este repo (PalomaGest-APK)
+# cada vez que sube la versión. Sin tokens personales: usa el
+# GITHUB_TOKEN efímero de Actions para crear la release.
+#
+# Disparadores:
+#   1. Push a main que modifique VERSION (subida de versión)
+#   2. Manual (workflow_dispatch), con versión opcional y "force"
+#      para re-publicar una release existente
+#
+# Qué hace (ver README § "Publicación automática desde CI"):
+#   VERSION → clona repo principal → valida sincronía de versión y
+#   versionCode → bundle web estático → cap sync → assembleRelease
+#   firmada (keystore desde Secrets) → verifica huella del
+#   certificado → release v{X} con asset PalomaGest-v{X}.apk y
+#   notas del CHANGELOG-APK.md.
+#
+# Idempotente: si la release ya existe (y no hay force) termina
+# en verde sin compilar.
+# ============================================================
+name: Release APK
+
+on:
+  push:
+    branches: [main]
+    paths: ['VERSION']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versión a publicar (ej: 4.8.2). Vacío = leer de VERSION'
+        required: false
+        default: ''
+      force:
+        description: 'Re-publicar aunque la release ya exista (reemplaza el asset)'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-apk
+  cancel-in-progress: false
+
+env:
+  # Repo público con el código fuente (Next.js + Capacitor)
+  SOURCE_REPO: ReidelAlcantara/Gestion-De-Palomares-Web-Telegram-Escritorio
+  # Huella PÚBLICA del certificado de firma (keystore v2) — se verifica en cada build
+  EXPECTED_CERT_SHA256: 2F:16:CA:7B:56:53:0A:75:AF:6B:2C:5F:01:1F:04:FA:96:C5:D7:14:EB:F4:13:84:AE:E5:A0:04:92:EE:7F:2A
+  # URL del backend horneada en el bundle (misma que producción)
+  NEXT_PUBLIC_APP_URL: https://gestiondepalomares.cu
+
+jobs:
+  release:
+    name: Compilar y publicar APK firmada
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout del repo de releases
+        uses: actions/checkout@v4
+
+      - name: Determinar versión objetivo
+        id: ver
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if [ -n "$INPUT_VERSION" ]; then
+            V="$INPUT_VERSION"
+          elif [ -f VERSION ]; then
+            V=$(sed -E 's/^[[:space:]]*v?//; s/[[:space:]]*$//' VERSION)
+          else
+            echo "::error::Sin versión: pasa el input o crea el archivo VERSION"
+            exit 1
+          fi
+          echo "$V" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' \
+            || { echo "::error::Versión inválida: '$V' (formato esperado X.Y.Z)"; exit 1; }
+          echo "version=$V"               >> "$GITHUB_OUTPUT"
+          echo "tag=v$V"                  >> "$GITHUB_OUTPUT"
+          echo "apk=PalomaGest-v$V.apk"   >> "$GITHUB_OUTPUT"
+          echo "Publicando v$V"
+
+      - name: ¿La release ya existe? (idempotencia)
+        id: exists
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_PAT || github.token }}
+          TAG: ${{ steps.ver.outputs.tag }}
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "La release $TAG YA existe."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "La release $TAG no existe — se compilará y publicará."
+          fi
+
+      - name: Decidir si se compila
+        id: decide
+        env:
+          FORCE: ${{ inputs.force }}
+          EXISTS: ${{ steps.exists.outputs.exists }}
+        run: |
+          if [ "$EXISTS" != "true" ] || [ "$FORCE" = "true" ]; then
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "build=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Aviso — ya publicada, nada que hacer
+        if: steps.decide.outputs.build == 'false'
+        run: |
+          echo "::notice::La release ${{ steps.ver.outputs.tag }} ya está publicada. Para re-publicar ejecuta el workflow manualmente con 'force' activado."
+
+      # --------------------------------------------------------
+      # BUILD (solo si hay que compilar)
+      # --------------------------------------------------------
+      - name: Checkout del código fuente (repo principal)
+        if: steps.decide.outputs.build == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.SOURCE_REPO }}
+          ref: main
+          path: source
+
+      - name: Sincronía de versión con el repo principal
+        if: steps.decide.outputs.build == 'true'
+        env:
+          V: ${{ steps.ver.outputs.version }}
+        run: |
+          GRADLE_VER=$(sed -nE 's/.*versionName "([^"]+)".*/\1/p' source/android/app/build.gradle | head -1)
+          GRADLE_CODE=$(sed -nE 's/.*versionCode ([0-9]+).*/\1/p' source/android/app/build.gradle | head -1)
+          if [ -z "$GRADLE_VER" ] || [ -z "$GRADLE_CODE" ]; then
+            echo "::error::No se pudo leer versionName/versionCode de android/app/build.gradle del repo principal"
+            exit 1
+          fi
+          if [ "$GRADLE_VER" != "$V" ]; then
+            echo "::error::Desalineados: el repo principal está en $GRADLE_VER pero se pidió publicar $V. Sube primero la versión en el repo principal (android/app/build.gradle + src/lib/version.ts) y vuelve a lanzar."
+            exit 1
+          fi
+          MAJOR=$(echo "$V" | cut -d. -f1)
+          MINOR=$(echo "$V" | cut -d. -f2)
+          PATCH=$(echo "$V" | cut -d. -f3)
+          EXPECTED_CODE=$((MAJOR * 10000 + MINOR * 100 + PATCH))
+          if [ "$GRADLE_CODE" != "$EXPECTED_CODE" ]; then
+            echo "::error::versionCode=$GRADLE_CODE no coincide con el esperado $EXPECTED_CODE para v$V (regla: major*10000 + minor*100 + patch)"
+            exit 1
+          fi
+          echo "Sincronía OK: v$V (versionCode $GRADLE_CODE)"
+          echo "VERSION_CODE=$GRADLE_CODE" >> "$GITHUB_ENV"
+
+      - name: Setup Node
+        if: steps.decide.outputs.build == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: source/package-lock.json
+
+      - name: Instalar dependencias y generar cliente Prisma
+        if: steps.decide.outputs.build == 'true'
+        working-directory: source
+        run: |
+          npm ci
+          npx prisma generate
+
+      - name: Compilar bundle web estático (mobile:build)
+        if: steps.decide.outputs.build == 'true'
+        working-directory: source
+        env:
+          NEXT_PUBLIC_APP_URL: ${{ env.NEXT_PUBLIC_APP_URL }}
+          NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${{ secrets.NEXT_PUBLIC_GOOGLE_CLIENT_ID }}
+          NEXT_PUBLIC_SENTRY_DSN: ${{ secrets.NEXT_PUBLIC_SENTRY_DSN }}
+        run: npm run mobile:build
+
+      - name: Sincronizar proyecto Android (cap sync)
+        if: steps.decide.outputs.build == 'true'
+        working-directory: source
+        run: npx cap sync android
+
+      - name: Escribir credenciales de firma (keystore v2 desde Secrets)
+        if: steps.decide.outputs.build == 'true'
+        working-directory: source/android
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_STORE_PASSWORD: ${{ secrets.KEYSTORE_STORE_PASSWORD }}
+          KEYSTORE_KEY_ALIAS: ${{ secrets.KEYSTORE_KEY_ALIAS }}
+          KEYSTORE_KEY_PASSWORD: ${{ secrets.KEYSTORE_KEY_PASSWORD }}
+        run: |
+          printf 'storeFile=palomagest-release-v2.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
+            "$KEYSTORE_STORE_PASSWORD" "$KEYSTORE_KEY_ALIAS" "$KEYSTORE_KEY_PASSWORD" > palomagest.properties
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > palomagest-release-v2.jks
+          test -s palomagest.properties || { echo "::error::palomagest.properties vacío"; exit 1; }
+          test -s palomagest-release-v2.jks || { echo "::error::keystore vacía (KEYSTORE_BASE64 inválido)"; exit 1; }
+          echo "Credenciales de firma listas (contenido no impreso)."
+
+      - name: Setup JDK 21
+        if: steps.decide.outputs.build == 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Componentes de Android SDK (platform 36 + build-tools 36)
+        if: steps.decide.outputs.build == 'true'
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$SDKM" || { echo "sdkmanager no encontrado en $SDKM"; exit 1; }
+          yes | "$SDKM" --licenses > /dev/null 2>&1 || true
+          "$SDKM" --install "platforms;android-36" "build-tools;36.0.0" > /dev/null
+          echo "Android SDK listo."
+
+      - name: Setup Gradle (caché de dependencias)
+        if: steps.decide.outputs.build == 'true'
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Compilar APK release firmada (assembleRelease)
+        if: steps.decide.outputs.build == 'true'
+        working-directory: source/android
+        run: ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: Verificar firma, huella del certificado y alineación
+        if: steps.decide.outputs.build == 'true'
+        working-directory: source/android
+        env:
+          EXPECTED_FP: ${{ env.EXPECTED_CERT_SHA256 }}
+        run: |
+          APK=app/build/outputs/apk/release/app-release.apk
+          test -f "$APK" || { echo "::error::No se generó $APK"; exit 1; }
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          echo "Usando build-tools: $BT"
+          "$BT/apksigner" verify --print-certs "$APK" | tee /tmp/certs.txt
+          FP=$(grep -i 'SHA-256 digest' /tmp/certs.txt | head -1 \
+            | sed -E 's/.*digest:[[:space:]]*//I' | tr -d ' :' | tr 'a-f' 'A-F' \
+            | sed 's/\(..\)/\1:/g; s/:$//')
+          if [ "$FP" != "$EXPECTED_FP" ]; then
+            echo "::error::Huella NO coincide. Esperada: $EXPECTED_FP | Obtenida: $FP"
+            exit 1
+          fi
+          echo "Huella OK — coincide con la keystore v2."
+          "$BT/apksigner" verify "$APK" && echo "apksigner verify: OK"
+          "$BT/zipalign" -c 4 "$APK" && echo "zipalign: OK"
+          "$BT/aapt2" dump badging "$APK" | grep -E '^package|sdkVersion|targetSdkVersion' | head -4
+
+      - name: Preparar asset y notas de la release
+        if: steps.decide.outputs.build == 'true'
+        env:
+          V: ${{ steps.ver.outputs.version }}
+          APK_NAME: ${{ steps.ver.outputs.apk }}
+        run: |
+          cp "source/android/app/build/outputs/apk/release/app-release.apk" "$APK_NAME"
+          SHA=$(sha256sum "$APK_NAME" | cut -d' ' -f1)
+          echo "APK_SHA256=$SHA" >> "$GITHUB_ENV"
+          echo "Tamaño: $(du -h "$APK_NAME" | cut -f1) | SHA-256: $SHA"
+
+          python3 - "$V" "$APK_NAME" "$SHA" "$VERSION_CODE" <<'PYEOF'
+          import sys
+          version, apk_name, sha, vcode = sys.argv[1:5]
+          fp = '2F:16:CA:7B:56:53:0A:75:AF:6B:2C:5F:01:1F:04:FA:96:C5:D7:14:EB:F4:13:84:AE:E5:A0:04:92:EE:7F:2A'
+          footer = (
+              '---\n\n'
+              f'**Notas técnicas**: versionCode {vcode} · versionName {version} · Android 7.0+ (API 24) · '
+              f'targetSdk 36 · Capacitor 8 · APK firmada con la keystore v2 (SHA-256 `{fp}`) · '
+              f'SHA-256 del APK: `{sha}` · Compilada y publicada automáticamente por '
+              '[release-apk.yml](https://github.com/ReidelAlcantara/PalomaGest-APK/blob/main/.github/workflows/release-apk.yml).'
+          )
+          body = None
+          try:
+              text = open('CHANGELOG-APK.md', encoding='utf-8').read()
+              marker = f'## [{version}]'
+              start = text.find(marker)
+              if start >= 0:
+                  end = text.find('\n## [', start + len(marker))
+                  sep = text.find('\n---', start + len(marker))
+                  if sep >= 0 and (end < 0 or sep < end):
+                      end = sep
+                  body = text[start:end if end > 0 else len(text)].strip()
+          except OSError:
+              pass
+          if not body:
+              body = f'# PalomaGest v{version}\n\nRelease publicada automáticamente desde CI al subir la versión.'
+          open('notes.md', 'w', encoding='utf-8').write(body + '\n\n' + footer + '\n')
+          print(f'Notas preparadas ({len(body)} caracteres de CHANGELOG-APK.md + pie técnico).')
+          PYEOF
+
+      - name: Publicar release y subir el APK
+        if: steps.decide.outputs.build == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_PAT || github.token }}
+          TAG: ${{ steps.ver.outputs.tag }}
+          APK_NAME: ${{ steps.ver.outputs.apk }}
+          EXISTE: ${{ steps.exists.outputs.exists }}
+        run: |
+          if [ "$EXISTE" = "true" ]; then
+            echo "Re-publicando (force): actualizando notas y reemplazando el asset…"
+            gh release delete-asset "$TAG" "$APK_NAME" --repo "$GITHUB_REPOSITORY" --yes || true
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file notes.md --latest
+          else
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
+              --title "PalomaGest v${{ steps.ver.outputs.version }}" \
+              --notes-file notes.md --target main --latest
+          fi
+          REL_ID=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq .id)
+          echo "Release $TAG (id $REL_ID) — subiendo $APK_NAME…"
+          curl -sf -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Content-Type: application/vnd.android.package-archive" \
+            --data-binary "@$APK_NAME" \
+            "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$REL_ID/assets?name=$APK_NAME" \
+            | python3 -c "import json,sys; d=json.load(sys.stdin); print('asset:', d.get('name'), '| digest:', d.get('digest'), '| size:', d.get('size'))"
+
+      - name: Resumen
+        if: steps.decide.outputs.build == 'true'
+        env:
+          TAG: ${{ steps.ver.outputs.tag }}
+          APK_NAME: ${{ steps.ver.outputs.apk }}
+        run: |
+          {
+            echo "### Release $TAG publicada"
+            echo ""
+            echo "- Release: https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG"
+            echo "- Asset: \`$APK_NAME\` (SHA-256: \`$APK_SHA256\`)"
+            echo "- Fuente compilada: $SOURCE_REPO @ main (versionCode $VERSION_CODE)"
+            echo ""
+            echo "La app instalada detecta la actualización vía \`/api/release\` "
+            "(caché ISR de 5 min) y verifica el SHA-256 del asset al descargar."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # Alerta por Telegram en fallo (igual que el CI del repo principal).
+      # Sin los secrets configurados avisa en el log y sale 0.
+      - name: Alertar fallo por Telegram
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ADMIN_TELEGRAM_ID: ${{ secrets.ADMIN_TELEGRAM_ID }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$ADMIN_TELEGRAM_ID" ]; then
+            echo "WARN: TELEGRAM_BOT_TOKEN/ADMIN_TELEGRAM_ID no configurados en este repo — sin alerta por chat"
+            exit 0
+          fi
+          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            -H 'Content-Type: application/json' \
+            -d "{\"chat_id\":\"${ADMIN_TELEGRAM_ID}\",\"text\":\"\u26a0\ufe0f FALL\u00d3 el pipeline de release de la APK (${{ github.repository }})\\nVersi\u00f3n objetivo: ${{ steps.ver.outputs.tag }}\\nVer: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\"}" > /dev/null || true
+          echo "Alerta enviada al admin"

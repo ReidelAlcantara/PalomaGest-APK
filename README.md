@@ -59,3 +59,38 @@ Historial completo: [CHANGELOG-APK.md](./CHANGELOG-APK.md)
 El código fuente vive en el repo principal
 [ReidelAlcantara/Gestion-De-Palomares-Web-Telegram-Escritorio](https://github.com/ReidelAlcantara/Gestion-De-Palomares-Web-Telegram-Escritorio)
 (scripts `mobile:build`, `mobile:sync` y proyecto Android con Capacitor 8).
+
+## 🤖 Publicación automática desde CI
+
+Desde la v4.8.2, cada subida de versión publica la release **sin pasos manuales**:
+el workflow [`.github/workflows/release-apk.yml`](./.github/workflows/release-apk.yml)
+compila la APK firmada y la publica en este repo usando el `GITHUB_TOKEN` efímero
+de Actions — **no depende de ningún token personal**.
+
+**Cómo publicar una versión nueva:**
+
+1. Sube la versión en el **repo principal** (`android/app/build.gradle` → `versionName`
+   + `versionCode`, y `src/lib/version.ts`). El `versionCode` debe cumplir la regla
+   `major·10000 + minor·100 + patch` (p. ej. 4.8.2 → `40802`).
+2. Edita [`VERSION`](./VERSION) en este repo con la misma versión (añade también la
+   entrada a [CHANGELOG-APK.md](./CHANGELOG-APK.md) para las notas de la release) y haz push.
+3. El workflow se dispara solo: clona el repo principal, valida la sincronía de versión,
+   compila el bundle web estático (`mobile:build`), sincroniza Capacitor (`cap sync`),
+   firma con la keystore v2 (desde GitHub Secrets), **verifica la huella del certificado
+   `2F:16:CA:…:7F:2A`**, y publica la release `v{X.Y.Z}` con el asset
+   `PalomaGest-v{X.Y.Z}.apk` y las notas del changelog.
+4. La app instalada la detecta en ≤5 min vía `/api/release` y ofrece la
+   actualización in-app (con verificación SHA-256 del asset).
+
+**Detalles:**
+
+- También puede lanzarse manualmente desde la pestaña *Actions* (input de versión +
+  opción `force` para re-publicar una release existente).
+- Es **idempotente**: si la release ya existe, termina en verde sin compilar.
+- Si el repo principal no está todavía en esa versión, falla con un error claro
+  (imposible publicar una APK desalineada).
+- Secrets requeridos (ya configurados): `KEYSTORE_BASE64`, `KEYSTORE_STORE_PASSWORD`,
+  `KEYSTORE_KEY_ALIAS`, `KEYSTORE_KEY_PASSWORD`, `NEXT_PUBLIC_GOOGLE_CLIENT_ID`,
+  `NEXT_PUBLIC_SENTRY_DSN`. Opcionales: `TELEGRAM_BOT_TOKEN` + `ADMIN_TELEGRAM_ID`
+  (alerta de fallos por Telegram, igual que el CI del repo principal) y `RELEASE_PAT`
+  (si quieres que la release quede a tu nombre en vez de `github-actions[bot]`).
