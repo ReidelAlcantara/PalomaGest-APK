@@ -8,7 +8,9 @@ API en la nube: tu cuenta y tus datos están sincronizados entre web, PWA y Andr
 
 | Versión | APK | Android mínimo |
 |---------|-----|----------------|
-| **v4.0.0** (actual) | [PalomaGest-v4.0.0.apk](https://github.com/ReidelAlcantara/PalomaGest-APK/releases/download/v4.0.0/PalomaGest-v4.0.0.apk) | 7.0 (API 24) |
+| **v4.8.1** (actual) | [PalomaGest-v4.8.1.apk](https://github.com/ReidelAlcantara/PalomaGest-APK/releases/download/v4.8.1/PalomaGest-v4.8.1.apk) | 7.0 (API 24) |
+| v4.2.0 | [PalomaGest-v4.2.0.apk](https://github.com/ReidelAlcantara/PalomaGest-APK/releases/download/v4.2.0/PalomaGest-v4.2.0.apk) | 7.0 (API 24) |
+| v4.0.0 | [PalomaGest-v4.0.0.apk](https://github.com/ReidelAlcantara/PalomaGest-APK/releases/download/v4.0.0/PalomaGest-v4.0.0.apk) | 7.0 (API 24) |
 | v3.10.0 | [Release v3.10.0](https://github.com/ReidelAlcantara/PalomaGest-APK/releases/tag/v3.10.0) | 7.0 (API 24) |
 | v3.9.0 | [Release v3.9.0](https://github.com/ReidelAlcantara/PalomaGest-APK/releases/tag/v3.9.0) | 7.0 (API 24) |
 | v3.8.0 | [Release v3.8.0](https://github.com/ReidelAlcantara/PalomaGest-APK/releases/tag/v3.8.0) | 7.0 (API 24) |
@@ -19,29 +21,38 @@ API en la nube: tu cuenta y tus datos están sincronizados entre web, PWA y Andr
 > 💡 Enlace siempre actualizado a la última versión:
 > https://github.com/ReidelAlcantara/PalomaGest-APK/releases/latest
 
+> ⚠️ **La v4.8.1 usa una firma nueva** (huella `2F:16:CA:7B:…:7F:2A`): si tienes la 4.2.0
+> o anterior, **desinstálala antes** de instalar esta — Android no permite cambiar de firma
+> con una actualización. Tus datos están en la nube: al entrar con la misma cuenta
+> (Telegram o Google) recuperas todo tu palomar. Desde la 4.8.1 en adelante, las
+> actualizaciones vuelven a ser directas e in-app.
+
 ## 📲 Instalación
 
 1. Descarga el APK desde el enlace de arriba (desde tu teléfono).
 2. Abre el archivo descargado. Android pedirá permiso para **instalar apps de fuentes desconocidas** — actívalo para tu navegador o gestor de archivos.
 3. Instala y abre **PalomaGest**.
-4. Inicia sesión con tu cuenta de email o crea una nueva (30 días de prueba gratis).
+4. Inicia sesión con **Telegram o Google** (el login por email se retiró; si tu cuenta era de correo, entra con Google usando el mismo correo y se vincula sola). La app es **gratis para siempre** con límites generosos; el Pro opcional cuesta 4 USD al año.
 
-> La app Android usa el mismo backend que https://gestion-de-palomares-web-telegram-e.vercel.app — no es necesario volver a registrarse si ya tienes cuenta.
+> La app Android usa el mismo backend que https://gestiondepalomares.cu — no es necesario volver a registrarse si ya tienes cuenta.
 
-## ✨ Novedades v4.0.0
+## ✨ Novedades v4.8.1
 
-- 🚀 **Nuevo flujo de alta**: la cuenta se crea primero (correo/Google/Telegram) y el palomar se configura después
-- 🖼️ **Logo del palomar a tu elección** (galería/cámara) — la foto de Telegram ya no lo sobrescribe
-- 🧭 Drawer conservado en APK; barra inferior flotante + hoja "Más" en web/PWA
-- ⚙️ Configuración reorganizada con color por lista y contador de ítems
+- 🎁 **Freemium real**: gratis para siempre (8 palomas, 2 reproducciones, 2 tratamientos…) — sin trial ni caducidad
+- 💰 **Pro a 4 USD al año, al cambio**: 4 qUSD en QvaPay · 200 Stars en Telegram · 1000 CUP por transferencia manual
+- 🤖 **Activación manual desde el bot**: captura del pago → `/activar` del dueño → Pro al instante
+- 🔐 **Autenticación por plataforma**: web/APK con Telegram o Google; mini-app de Telegram solo Telegram
+- 🐛 **FIX crítico del login de Telegram** (4.8.1) + ficha pública compartible con QR (4.4.0) + dashboard honesto (4.3.0)
+- 🔑 **Firma renovada** con validez de 30 años — instalación limpia sobre la 4.2.0 o anterior
 
 Historial completo: [CHANGELOG-APK.md](./CHANGELOG-APK.md)
 
 ## 🔐 Firmas y confianza
 
-- APK firmado (esquema v2/v3) con keystore propio del proyecto
-- Package: `com.ada.palomagest.com`
-- Actualiza directamente sobre versiones anteriores sin desinstalar
+- APK firmada (esquema v2/v3) con la keystore propia del proyecto, renovada en la 4.8.1 (la anterior quedó expuesta y se retiró)
+- Huella del certificado (SHA-256): `2F:16:CA:7B:56:53:0A:75:AF:6B:2C:5F:01:1F:04:FA:96:C5:D7:14:EB:F4:13:84:AE:E5:A0:04:92:EE:7F:2A`
+- Package: `com.ada.palomagest.com` · versionCode 40801 · versionName 4.8.1 · Android 7.0+ (API 24)
+- ⚠️ Viniendo de la 4.2.0 o anterior hay que desinstalar y reinstalar (cambio de firma); desde la 4.8.1 en adelante las actualizaciones son directas e in-app
 
 ## 🛠️ Compilar desde el código
 

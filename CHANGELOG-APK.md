@@ -5,6 +5,29 @@ Historial de versiones publicadas del APK de Android.
 ---
 
 
+## [4.8.1] — 2026-11-28
+
+### 🎁 Freemium real, Pro a 4 USD/año y firma renovada — sincronizada con la web hasta la 4.8.1
+
+> ⚠️ **IMPORTANTE — FIRMA NUEVA, INSTALACIÓN LIMPIA**: esta versión se firma con una
+> keystore nueva (huella SHA-256 `2F:16:CA:7B:56:53:0A:75:AF:6B:2C:5F:01:1F:04:FA:96:C5:D7:14:EB:F4:13:84:AE:E5:A0:04:92:EE:7F:2A`)
+> porque la anterior quedó expuesta en el historial del repo y se trató como comprometida.
+> Android no permite actualizar una app si la firma cambia: si tienes la 4.2.0 o anterior,
+> **desinstálala primero** e instala esta como app nueva. Tus datos viven en la nube: al
+> iniciar sesión con la misma cuenta (Telegram o Google) recuperas todo tu palomar.
+
+- **Freemium real (4.7.0)**: la app es **gratis para siempre** — 8 palomas, 2 reproducciones, 2 tratamientos, 2 capturas, 2 transacciones y 2 publicaciones del mercado sin caducidad; editar y borrar siempre libre
+- **Pro anual (4.7.0 + 4.8.0)**: registros ilimitados, estadísticas avanzadas y respaldo completo — a **4 USD al año, al cambio en cada plataforma**: 4 qUSD en QvaPay · 200 Stars en Telegram · 1000 CUP por transferencia manual
+- **Activación manual desde el bot (4.5.0–4.5.2)**: solicita la activación desde la app → el bot presenta la tarjeta bancaria y el precio real → envías la captura del pago → el dueño aprueba con `/activar` y el Pro se activa al instante; `/solicitudes` desbloquea solicitudes pendientes
+- **Autenticación por plataforma (4.6.0)**: web/APK con **Telegram o Google**; mini-app de Telegram solo Telegram; mini-app de QvaPay solo QvaPay
+- **FIX crítico (4.8.1)**: el login de Telegram en la mini-app volvió a funcionar para todas las cuentas (la validación devolvía vacío con firma correcta) — ventana de sesión ampliada a 7 días
+- **Ficha pública compartible (4.4.0)**: enlace + QR con pedigree y estadísticas para WhatsApp/Telegram; perfil en PDF; madre y padre editables; dashboard honesto con actividad real y KPIs clicables (4.3.0)
+- **Auditorías** de seguridad y UI en 3 bloques (4.3.1–4.3.19): anilla opcional, logo redondo sin deformación y mejoras de rendimiento
+- **Técnico**: versionCode **40801** · versionName **4.8.1** · Android 7.0+ (API 24) · targetSdk 36 · Capacitor 8 · actualización in-app con verificación SHA-256 del asset (cadena `/api/release` → GitHub → DownloadManager)
+
+---
+
+
 ## [4.1.0] — 2026-09-07
 
 ### 📴 Modo Offline para los contornos: catálogos, calendario, competiciones y mercado
