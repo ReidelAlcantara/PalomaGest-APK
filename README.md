@@ -8,7 +8,8 @@ API en la nube: tu cuenta y tus datos están sincronizados entre web, PWA y Andr
 
 | Versión | APK | Android mínimo |
 |---------|-----|----------------|
-| **v4.8.1** (actual) | [PalomaGest-v4.8.1.apk](https://github.com/ReidelAlcantara/PalomaGest-APK/releases/download/v4.8.1/PalomaGest-v4.8.1.apk) | 7.0 (API 24) |
+| **v4.8.2** (actual) | [PalomaGest-v4.8.2.apk](https://github.com/ReidelAlcantara/PalomaGest-APK/releases/download/v4.8.2/PalomaGest-v4.8.2.apk) | 7.0 (API 24) |
+| v4.8.1 | [PalomaGest-v4.8.1.apk](https://github.com/ReidelAlcantara/PalomaGest-APK/releases/download/v4.8.1/PalomaGest-v4.8.1.apk) | 7.0 (API 24) |
 | v4.2.0 | [PalomaGest-v4.2.0.apk](https://github.com/ReidelAlcantara/PalomaGest-APK/releases/download/v4.2.0/PalomaGest-v4.2.0.apk) | 7.0 (API 24) |
 | v4.0.0 | [PalomaGest-v4.0.0.apk](https://github.com/ReidelAlcantara/PalomaGest-APK/releases/download/v4.0.0/PalomaGest-v4.0.0.apk) | 7.0 (API 24) |
 | v3.10.0 | [Release v3.10.0](https://github.com/ReidelAlcantara/PalomaGest-APK/releases/tag/v3.10.0) | 7.0 (API 24) |
@@ -36,14 +37,11 @@ API en la nube: tu cuenta y tus datos están sincronizados entre web, PWA y Andr
 
 > La app Android usa el mismo backend que https://gestiondepalomares.cu — no es necesario volver a registrarse si ya tienes cuenta.
 
-## ✨ Novedades v4.8.1
+## ✨ Novedades v4.8.2
 
-- 🎁 **Freemium real**: gratis para siempre (8 palomas, 2 reproducciones, 2 tratamientos…) — sin trial ni caducidad
-- 💰 **Pro a 4 USD al año, al cambio**: 4 qUSD en QvaPay · 200 Stars en Telegram · 1000 CUP por transferencia manual
-- 🤖 **Activación manual desde el bot**: captura del pago → `/activar` del dueño → Pro al instante
-- 🔐 **Autenticación por plataforma**: web/APK con Telegram o Google; mini-app de Telegram solo Telegram
-- 🐛 **FIX crítico del login de Telegram** (4.8.1) + ficha pública compartible con QR (4.4.0) + dashboard honesto (4.3.0)
-- 🔑 **Firma renovada** con validez de 30 años — instalación limpia sobre la 4.2.0 o anterior
+- 🤖 **Releases automáticas**: primera versión compilada y publicada por CI sin pasos manuales — al subir la versión, el pipeline compila, firma, verifica (huella del certificado, versionCode, zipalign) y publica
+- 🔐 **Misma firma que la 4.8.1**: la actualización llega in-app directamente (sin desinstalar), con verificación SHA-256 del asset
+- 📋 Todo lo de la 4.8.1 incluido: **freemium real** (gratis para siempre), **Pro a 4 USD al año** al cambio en cada plataforma, activación manual desde el bot, autenticación por plataforma y el fix crítico del login de Telegram
 
 Historial completo: [CHANGELOG-APK.md](./CHANGELOG-APK.md)
 
@@ -51,7 +49,7 @@ Historial completo: [CHANGELOG-APK.md](./CHANGELOG-APK.md)
 
 - APK firmada (esquema v2, APK Signature Scheme v2) con la keystore propia del proyecto, renovada en la 4.8.1 (la anterior quedó expuesta y se retiró)
 - Huella del certificado (SHA-256): `2F:16:CA:7B:56:53:0A:75:AF:6B:2C:5F:01:1F:04:FA:96:C5:D7:14:EB:F4:13:84:AE:E5:A0:04:92:EE:7F:2A`
-- Package: `com.ada.palomagest.com` · versionCode 40801 · versionName 4.8.1 · Android 7.0+ (API 24)
+- Package: `com.ada.palomagest.com` · versionCode 40802 · versionName 4.8.2 · Android 7.0+ (API 24)
 - ⚠️ Viniendo de la 4.2.0 o anterior hay que desinstalar y reinstalar (cambio de firma); desde la 4.8.1 en adelante las actualizaciones son directas e in-app
 
 ## 🛠️ Compilar desde el código

@@ -5,6 +5,18 @@ Historial de versiones publicadas del APK de Android.
 ---
 
 
+## [4.8.2] — 2026-11-28
+
+### 🤖 Releases 100% automáticas — publicada por CI, sin pasos manuales
+
+- **Primera release compilada y publicada por el pipeline [`release-apk.yml`](./.github/workflows/release-apk.yml)**: al subir `VERSION`, GitHub Actions compila el bundle web, sincroniza Capacitor, firma con la keystore v2 (desde Secrets, nunca en el repo) y publica esta release — usando el `GITHUB_TOKEN` efímero de Actions, **sin tokens personales** (revocar PATs no afecta la automatización)
+- **Verificaciones automáticas antes de publicar**: sincronía de versión con el repo principal, `versionCode` **40802** (regla `major·10000 + minor·100 + patch`), huella SHA-256 `2F:16:CA:…:7F:2A`, `apksigner` y `zipalign`
+- **Sin cambios funcionales** respecto a la 4.8.1 — misma web, mismo backend. La actualización llega **in-app** con verificación SHA-256 del asset y **mantiene la sesión** (misma firma: no requiere desinstalar nada)
+
+
+---
+
+
 ## [4.8.1] — 2026-11-28
 
 ### 🎁 Freemium real, Pro a 4 USD/año y firma renovada — sincronizada con la web hasta la 4.8.1
