@@ -5,6 +5,24 @@ Historial de versiones publicadas del APK de Android.
 ---
 
 
+## [4.9.0] — 2026-11-28
+
+### 🔒 Auditoría de seguridad aplicada — sync atómico, nada se pierde offline y APK siempre verificada
+
+- **Sincronización atómica** (`PG-01/PG-03`): cada operación offline se aplica y registra en una única transacción con lock por usuario — imposible duplicar altas por reintentos o superar el límite Free con solicitudes concurrentes
+- **Ningún cambio offline se pierde en silencio** (`PG-02/PG-04`): lo que el servidor rechaza (tras 3 intentos) o entra en conflicto queda en una **cola de revisión visible en Configuración → Sincronización**, con el motivo exacto y botones de reintentar/descartar — antes se borraba sin avisar
+- **La APK solo se instala con integridad verificada** (`PG-15`): el SHA-256 del asset pasa a ser obligatorio en las tres capas (API, cliente y plugin nativo) — si GitHub no entrega el digest, la actualización se pospone en vez de instalarse a ciegas
+- **Respaldo simétrico** (`PG-17`): restaurar un respaldo ahora SÍ recupera tratamientos, capturas, transacciones (bug latente corregido), pacientes de tratamientos, estadísticas mensuales e historial de perfil — con manifiesto de conteos
+- **Borrado total con doble confirmación** (`PG-25`): palabra RESET + código de un solo uso (persistido en BD, funciona entre instancias)
+- **Sesión más dura** (`PG-07/PG-08`): tokens JWT con expiración obligatoria validada estrictamente y secreto de sesión separable del de licencias
+- **Privacidad de la ficha pública** (`PG-24`): las observaciones del ejemplar ya no se publican por defecto — el dueño decide con un interruptor
+- **Rendimiento** (`PG-20`): las estadísticas se calculan en la base de datos — escalan con palomares grandes sin agotar la memoria
+- Además: aviso veterinario en el catálogo médico, catálogo QvaPay-sim fuera de producción, rate limiting exacto entre instancias, subidas de imágenes rechazadas por tamaño antes de procesarse
+- Actualización **in-app directa**: misma firma v2, misma sesión, con verificación SHA-256 del asset
+
+---
+
+
 ## [4.8.3] — 2026-11-28
 
 ### 📇 Nombre completo en las tarjetas de Mi Palomar
