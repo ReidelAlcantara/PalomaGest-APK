@@ -8,7 +8,8 @@ API en la nube: tu cuenta y tus datos están sincronizados entre web, PWA y Andr
 
 | Versión | APK | Android mínimo |
 |---------|-----|----------------|
-| **v4.8.2** (actual) | [PalomaGest-v4.8.2.apk](https://github.com/ReidelAlcantara/PalomaGest-APK/releases/download/v4.8.2/PalomaGest-v4.8.2.apk) | 7.0 (API 24) |
+| **v4.8.3** (actual) | [PalomaGest-v4.8.3.apk](https://github.com/ReidelAlcantara/PalomaGest-APK/releases/download/v4.8.3/PalomaGest-v4.8.3.apk) | 7.0 (API 24) |
+| v4.8.2 | [PalomaGest-v4.8.2.apk](https://github.com/ReidelAlcantara/PalomaGest-APK/releases/download/v4.8.2/PalomaGest-v4.8.2.apk) | 7.0 (API 24) |
 | v4.8.1 | [PalomaGest-v4.8.1.apk](https://github.com/ReidelAlcantara/PalomaGest-APK/releases/download/v4.8.1/PalomaGest-v4.8.1.apk) | 7.0 (API 24) |
 | v4.2.0 | [PalomaGest-v4.2.0.apk](https://github.com/ReidelAlcantara/PalomaGest-APK/releases/download/v4.2.0/PalomaGest-v4.2.0.apk) | 7.0 (API 24) |
 | v4.0.0 | [PalomaGest-v4.0.0.apk](https://github.com/ReidelAlcantara/PalomaGest-APK/releases/download/v4.0.0/PalomaGest-v4.0.0.apk) | 7.0 (API 24) |

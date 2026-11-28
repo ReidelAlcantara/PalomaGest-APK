@@ -5,6 +5,18 @@ Historial de versiones publicadas del APK de Android.
 ---
 
 
+## [4.8.3] — 2026-11-28
+
+### 📇 Nombre completo en las tarjetas de Mi Palomar
+
+- **Fix visual reportado por el dueño**: una paloma «Cenizo Colu» se mostraba como «CENIZO CO…» — el nombre estaba forzado a una sola línea con recorte
+- El nombre ahora admite **hasta 2 líneas** (salto de palabra natural) y **todas las tarjetas reservan el mismo espacio**: la cuadrícula sigue perfectamente uniforme — mismo tamaño, misma organización
+- Tooltip con el nombre completo al pasar el cursor para nombres extremadamente largos; el perfil siempre muestra el nombre entero
+- **Sin cambios funcionales** — misma web, mismo backend; actualización in-app directa (misma firma, misma sesión)
+
+---
+
+
 ## [4.8.2] — 2026-11-28
 
 ### 🤖 Releases 100% automáticas — publicada por CI, sin pasos manuales
