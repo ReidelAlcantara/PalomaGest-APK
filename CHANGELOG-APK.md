@@ -4,6 +4,18 @@ Historial de versiones publicadas del APK de Android.
 
 ---
 
+## [4.10.0] — 2026-11-29
+
+### 🍪 Sesión propia con cookie HttpOnly — el token ya no vive en el navegador
+
+- **Núcleo de sesiones propias** (`PG-05`, plan fase 1): el login con Google, QvaPay y el código de Telegram emite una **sesión opaca rotatoria** — en la base de datos solo vive su hash; rotación con detección de robo (replay) y revocación por fila
+- **En la web / PWA / mini-app QvaPay** la sesión viaja como **cookie `__Host-` HttpOnly** (Secure, SameSite=Lax): el JavaScript ya no puede leer la credencial — un ataque XSS ya no puede robarla ni suplantar al usuario
+- **Auto-renovación transparente**: si una petición caduca (401), la app rota la sesión UNA vez y reintenta sola; cerrar sesión revoca también la sesión del servidor (cookie expirada + fila revocada)
+- **Protección CSRF central**: toda petición que modifica datos autenticada por cookie exige un origen permitido (defensa en profundidad sobre SameSite=Lax)
+- **La APK sigue funcionando igual** (modo dual): autenticación Bearer con la misma sesión de siempre y actualización in-app directa — su migración a token opaco en almacenamiento seguro llega en las próximas versiones
+
+---
+
 
 ## [4.9.0] — 2026-11-28
 
