@@ -4,6 +4,18 @@ Historial de versiones publicadas del APK de Android.
 
 ---
 
+## [4.12.0] — 2026-11-29
+
+### 🔗 App Links verificados — la sesión vuelve por un código, no por el token
+
+- **Retorno del login verificado** (`PG-10`, plan fase 1 B4): al entrar con Google, la sesión vuelve a la app por un **App Link verificado** (`https://gestiondepalomares.cu/auth/complete`) — Android solo lo entrega a esta APK (huella del certificado publicada por el web en `assetlinks.json`), ninguna app maliciosa puede suplantar el retorno
+- **Ni el JWT ni el token viajan por URL**: viaja un **código de un solo uso de 60 s** con eco de nonce, que la app canjea al vuelo por su propia sesión nativa
+- **Manifiesto con `autoVerify`**: esta release activa la verificación de dominio en Android (patrón `https://gestiondepalomares.cu/auth`) — tras instalar, Android la valida solo en unos 1-2 minutos con red
+- **Respaldo conservado**: el esquema interno `palomagest://auth` sigue activo 2 versiones (usuarios con APK viejas); el almacenamiento seguro del token nativo llega con B5 en la próxima release
+- El **shell canjea** `code+nonce` en `/api/auth/exchange` y guarda la sesión opaca rotatoria (7 d deslizantes / 30 de tope, revocable) — la app deja de depender del JWT de 30 días tras el primer login nuevo
+
+---
+
 ## [4.11.0] — 2026-11-29
 
 ### 🔁 Telegram con sesión propia — canje único de la initData
