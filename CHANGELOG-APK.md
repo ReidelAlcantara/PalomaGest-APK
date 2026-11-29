@@ -4,6 +4,17 @@ Historial de versiones publicadas del APK de Android.
 
 ---
 
+## [4.11.0] — 2026-11-29
+
+### 🔁 Telegram con sesión propia — canje único de la initData
+
+- **Canje initData → sesión** (`PG-06`, plan fase 1 B3): al abrir la mini-app de Telegram, sus datos firmados se canjean UNA sola vez por una sesión propia con cookie HttpOnly — la initData deja de viajar en cada petición y su ventana de reutilización de 7 días pasa a importar solo en el momento del canje
+- **La vida de la sesión la controla el servidor**: rotación, TTL deslizante de 7 días con tope absoluto de 30 y revocación al cerrar sesión — el webview ya no depende de una initData envejecida
+- **Cerrar sesión se respeta al 100%**: la initData sigue presente tras el logout, pero nunca se canjea en automático — se vuelve a entrar solo desde la pantalla de identidad
+- **La APK sigue igual** (modo dual): autenticación Bearer con la misma sesión de siempre; su migración a token opaco en almacenamiento seguro llega en B4/B5 (App Links + Keystore)
+
+---
+
 ## [4.10.0] — 2026-11-29
 
 ### 🍪 Sesión propia con cookie HttpOnly — el token ya no vive en el navegador
