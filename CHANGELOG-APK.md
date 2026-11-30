@@ -4,6 +4,18 @@ Historial de versiones publicadas del APK de Android.
 
 ---
 
+## [4.14.0] — 2026-12-01
+
+### 🧹 Endurecimiento final — ninguna credencial vuelve a viajar por una URL
+
+- **Fin del modo dual** (`PG-05`/`PG-06`/`PG-10`, plan fase 1 B6): las credenciales antiguas (JWT de 30 días) ya NO autentican — solo sirven **una vez** para canjearse por la nueva sesión al actualizar la app. La migración transparente de v4.13.0 sigue viva: tu sesión actual se canjea sola en el primer arranque
+- **Retorno del login por App Link verificado solamente**: el esquema interno `palomagest://` se RETIRA del manifiesto — ninguna app maliciosa puede registrar el esquema y suplantar el retorno (`PG-10`)
+- **Datos de Telegram con caducidad de 24 horas** (antes 7 días): se presentan UNA sola vez al entrar y la sesión propia (7 días deslizantes) hace el resto — un dato copiado ya no sirve durante días (`PG-06`)
+- **IMPORTANTE — APK 4.12.0 o superior**: para entrar con Google se requiere esta versión o mayor (el retorno del login entra solo por el App Link verificado de v4.12.0+). Las versiones anteriores se actualizan solas desde la propia app — la actualización no requiere sesión
+- Sin cambios visibles en la interfaz: misma app, mismo login — solo el transporte de la credencial queda blindado de punta a punta
+
+---
+
 ## [4.13.0] — 2026-11-30
 
 ### 🔐 Almacenamiento seguro: tu sesión vive cifrada en el Keystore del dispositivo
