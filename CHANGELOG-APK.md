@@ -4,6 +4,18 @@ Historial de versiones publicadas del APK de Android.
 
 ---
 
+## [4.13.0] — 2026-11-30
+
+### 🔐 Almacenamiento seguro: tu sesión vive cifrada en el Keystore del dispositivo
+
+- **Sesión cifrada a nivel de hardware**: el token de sesión deja de vivir en el localStorage del WebView (legible por cualquier código con acceso al contenedor) y pasa al **almacenamiento seguro respaldado por el Keystore de Android** (cifrado con clave no exportable, exclusiva de la app — PG-05)
+- **Migración invisible**: al actualizar desde una versión anterior, tu sesión actual se canjea sola por la nueva en el primer arranque — **no tienes que volver a iniciar sesión**; la credencial vieja (JWT de 30 días) se retira y se limpia del almacenamiento antiguo automáticamente
+- **Rotación y revocación reales**: la nueva sesión es un token opaco rotatorio (7 días deslizantes, tope de 30) que el servidor puede revocar — el JWT antiguo de 30 días no revocable queda atrás
+- **Offline sin pérdida**: si el canje no puede correr al arrancar (sin red), la sesión vieja sigue funcionando y la migración se reintenta sola en el próximo arranque
+- Sin cambios visibles en la interfaz: misma app, mismo login con Google y Telegram — solo cambia dónde y cómo vive tu sesión
+
+---
+
 ## [4.12.0] — 2026-11-29
 
 ### 🔗 App Links verificados — la sesión vuelve por un código, no por el token
