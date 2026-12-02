@@ -4,6 +4,22 @@ Historial de versiones publicadas del APK de Android.
 
 ---
 
+## [4.22.2] — 2026-12-02
+
+### 🔄 Gran salto de sincronización — 4.14.0 → 4.22.2: todas las plataformas en la misma versión
+
+- **Conflictos de sincronización campo a campo** (4.15.0): si editaste el mismo registro en dos dispositivos (tu teléfono y la web), ya no tienes que elegir a ciegas — ves la diferencia **campo por campo** ("Tuya: …" vs "Servidor: …") y decides qué conservar de cada lado. Un aviso naranja "N sin resolver" en la cabecera te recuerda las decisiones pendientes, y cada decisión queda registrada con su fecha (qué se decidió y cuándo)
+- **Fotos procesadas EN el teléfono antes de subir** (4.20.0): una foto de cámara de 12 MP / 5 MB viaja como ~0,3–0,4 MB (**≈10× menos datos móviles**). Los GIF animados y los PNG con transparencia suben intactos, y ante cualquier fallo del procesado la foto original sube tal cual — el flujo de subida nunca se rompe
+- **Listados por páginas, misma experiencia** (4.18.0): capturas, transacciones, tratamientos, reproducción y competiciones cargan de 100 en 100 con el mismo "cargar más" de siempre — con un palomar grande, la app responde igual de rápida que el primer día
+- **Servidor a la par de tu palomar crecido** (4.19.0): índices medidos con datos reales — la página 50 de tu historial cuesta lo mismo que la primera, y las estadísticas de ventas responden −94 % de tiempo
+- **Aviso veterinario unificado con el contrato** (4.22.0): el disclaimer del formulario de tratamientos llega del servidor con la redacción exacta del contrato; sin conexión, el respaldo local garantiza que el aviso jamás desaparece
+- **Cuotas de protección en los reportes pesados** (4.17.0): estadísticas, panel y resúmenes tienen un tope por usuario con aviso claro al alcanzarlo — el fondo común (la BD compartida) queda protegido para todos
+- **Endurecimiento de fondo** (4.21.1 + 4.22.2): logs del servidor sin identificadores tuyos, imágenes con allowlist de esquemas, dependencias auditadas en cada build y 10 hallazgos de seguridad corregidos — el backend al que se conecta tu APK quedó blindado de punta a punta
+
+> Nota: esta release engloba las Fases 3 (rendimiento) y 4 (endurecimiento) del plan maestro. El resto de plataformas (web, mini-app de Telegram y mini-app de QvaPay — ya operativa) corrían en 4.22.2; con esta APK, **las cuatro plataformas vuelven a quedar sincronizadas en la misma versión**. Las APKs 4.14.0+ se actualizan solas desde la propia app (diálogo de actualización con verificación de integridad).
+
+---
+
 ## [4.14.0] — 2026-12-01
 
 ### 🧹 Endurecimiento final — ninguna credencial vuelve a viajar por una URL
