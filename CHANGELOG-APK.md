@@ -4,6 +4,17 @@ Historial de versiones publicadas del APK de Android.
 
 ---
 
+## [4.24.0] — 2026-12-02
+
+### 💰 Plan Pro a 1 USD al año + tarjetas premium + correcciones de pantalla
+
+- **El plan Pro baja a 1 USD al año**: 1 qUSD en QvaPay, 50 Stars en Telegram y 500 CUP en el pago manual — si tenías una factura abierta al precio anterior, sigue siendo válida durante 30 días
+- **Tarjetas de tus palomas más premium**: anillo iridiscente en la foto, destello al tocar, color del rol siempre presente y edad y color en chips elegantes
+- **Corregido**: redactar anuncios largos ya no desborda la pantalla del panel de administración (Enviar y Cancelar siempre visibles)
+- **Corregido**: la campanita de notificaciones ya no se desborda — Cerrar y Limpiar siempre a la vista con la lista haciendo su propio scroll
+
+---
+
 ## [4.23.0] — 2026-12-02
 
 ### 🧾 Post-lanzamiento QvaPay — la contabilidad de cada cobro queda fiel para siempre
