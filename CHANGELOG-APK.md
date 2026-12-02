@@ -4,6 +4,17 @@ Historial de versiones publicadas del APK de Android.
 
 ---
 
+## [4.23.0] — 2026-12-02
+
+### 🧾 Post-lanzamiento QvaPay — la contabilidad de cada cobro queda fiel para siempre
+
+- **Cada cobro queda registrado con su importe exacto en el momento del pago** (QvaPay 4 qUSD · Telegram Stars 200 ⭐): si el precio del plan Pro cambia algún día, el historial contable de los pagos nunca se recalcula con el precio nuevo — cada cobro dice lo que se cobró de verdad
+- **El negocio se monitoriza solo**: resumen semanal directo al Telegram del dueño (usuarios por identidad, sesiones activas por plataforma, conversión Free→Pro, cobros con importe y salud del servicio) y el día 1 de cada mes se exporta el cierre contable en CSV, listo para conciliar con el panel de QvaPay
+- **Soporte de la Conversación con QvaPay preparado**: lectura del hilo con el equipo de QvaPay, respuesta y verificación de que el modo de prueba quedó apagado al publicar — la mini-app ya está operativa con 30 cuentas registradas
+- Sin cambios visibles en la interfaz: misma app, mismo flujo — esta versión protege el registro fiscal del negocio y el monitoreo del servicio que tú usas
+
+---
+
 ## [4.22.2] — 2026-12-02
 
 ### 🔄 Gran salto de sincronización — 4.14.0 → 4.22.2: todas las plataformas en la misma versión
