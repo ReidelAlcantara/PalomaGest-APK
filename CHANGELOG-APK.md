@@ -4,6 +4,18 @@ Historial de versiones publicadas del APK de Android.
 
 ---
 
+## [4.25.0] — 2026-12-04
+
+### 🔒 Remediación de la auditoría + tus cambios offline ya no se pierden
+
+- **Cerrar sesión ya no borra tus cambios sin sincronizar**: si tienes pendientes, la app te pregunta — sincronizar y salir, conservarlos en el dispositivo o descartarlos tú mismo
+- **Dispositivo compartido**: los pendientes de cada cuenta quedan guardados aparte (nadie más los ve) y se restauran al volver a entrar con esa cuenta
+- **Las ediciones hechas sin conexión ya no desaparecen de la pantalla** cuando la app trae datos del servidor: se guardan con su versión base y el conflicto se resuelve mostrando ambas
+- **Cuotas del plan Free a prueba de trucos**: no se superan ni con toques dobles ni registrando 3 pichones con cupo para 1, y las operaciones fallidas ya no gastan cupo del resto del lote
+- **Premiaciones de rankings a prueba de duplicados** y empates con regla clara (quien empata, comparte puesto y premio)
+- **Seguridad de sesión**: el canje de la sesión antigua es de una sola vez por token y el servidor se niega a arrancar con secretos de ejemplo
+- **Importar respaldo rechaza archivos demasiado grandes antes de procesarlos** y el ejemplo de configuración vuelve a coincidir con el precio real (500 CUP)
+
 ## [4.24.0] — 2026-12-02
 
 ### 💰 Plan Pro a 1 USD al año + tarjetas premium + correcciones de pantalla
