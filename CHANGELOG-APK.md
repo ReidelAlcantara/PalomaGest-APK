@@ -4,6 +4,23 @@ Historial de versiones publicadas del APK de Android.
 
 ---
 
+## [4.25.1] — 2026-12-05
+
+### 🔐 Arreglado: el inicio de sesión de la APK estaba roto (Telegram y Google)
+
+- **Causa**: la app llamaba a la API desde su propio origen interno y el servidor de
+  producción le pedía en cada llamada una verificación previa (preflight) que rechazaba
+  una cabecera que la app envía SIEMPRE — el WebView bloqueaba TODAS las llamadas al
+  servidor y el login moría en «Error de conexión» en los dos métodos (pedir el código
+  de Telegram, y la validación final de la sesión de Google tras el regreso del
+  navegador)
+- **Arreglo**: el servidor admite ahora esa cabecera; el inicio de sesión con Telegram
+  (código confirmado en el bot) y con Google vuelven a funcionar dentro de la APK — y
+  con ellos, toda la comunicación de la app con el servidor
+- **Protección nueva**: un test de paridad en el CI obliga a que cualquier cabecera
+  futura que la app envíe quede admitida por el servidor en el mismo cambio — esta
+  clase de rotura (web bien, APK muerta) no puede volver a colarse en silencio
+
 ## [4.25.0] — 2026-12-04
 
 ### 🔒 Remediación de la auditoría + tus cambios offline ya no se pierden
