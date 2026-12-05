@@ -4,6 +4,24 @@ Historial de versiones publicadas del APK de Android.
 
 ---
 
+## [4.25.2] — 2026-12-05
+
+### 🤖 Arreglado: los botones del bot de Telegram no respondían
+
+- **Síntoma**: al entrar con el código (patrón de WhatsApp Web), el mensaje del bot con el
+  código llegaba bien, pero pulsar «✅ Conceder acceso» — una o muchas veces — no hacía
+  NADA: el botón quedaba girando y la sesión nunca se abría
+- **Causa**: el registro del bot en Telegram estaba desactualizado desde el 14 de
+  noviembre: le faltaba declarar que quiere recibir las pulsaciones de botones, así que
+  Telegram las descartaba en origen y el servidor nunca se enteraba de que tocaste el
+  botón. Los botones de aprobar/rechazar licencias del administrador tenían exactamente
+  el mismo problema
+- **Arreglo**: el registro se corrigió (ahora llega cada pulsación) y quedó bajado a un
+  script dentro del repo, con un test en el CI que avisa si alguna vez vuelve a
+  desincronizarse — esta rotura no puede volver a colarse en silencio
+- **Nota**: la corrección principal es del servidor (la web ya funciona); la APK nueva
+  acompaña la versión para mantener las tres plataformas sincronizadas
+
 ## [4.25.1] — 2026-12-05
 
 ### 🔐 Arreglado: el inicio de sesión de la APK estaba roto (Telegram y Google)
