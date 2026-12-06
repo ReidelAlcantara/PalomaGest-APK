@@ -4,6 +4,23 @@ Historial de versiones publicadas del APK de Android.
 
 ---
 
+## [4.26.0] — 2026-12-06
+
+### 🎓 Nuevo: tour de bienvenida al abrir la app por primera vez
+
+- **Al entrar por primera vez** (después de la pantalla de presentación) ahora sale un tour
+  que te explica la app módulo a módulo: cómo registrar una paloma, cómo funciona la
+  reproducción, los tratamientos médicos, las capturas, las competiciones, la compra-venta,
+  las estadísticas y la configuración — y al final queda en tu pantalla de inicio
+- **Incluye la configuración inicial** del palomar que ya existía (colores, razas y datos
+  base), ahora integrada al final del recorrido
+- **Se muestra una sola vez** — vale para todas las cuentas, incluidas las que ya estaban
+  registradas: al cerrarlo (por el final o por «Omitir») queda marcado como visto y no
+  vuelve a salir solo
+- **¿Lo quieres volver a ver?** Configuración → Sistema → «Tutorial de la App» →
+  «Ver tutorial»: el repaso pasa por las mismas explicaciones (sin repetir la configuración
+  ni duplicar tus datos) y te devuelve al inicio
+
 ## [4.25.2] — 2026-12-05
 
 ### 🤖 Arreglado: los botones del bot de Telegram no respondían
