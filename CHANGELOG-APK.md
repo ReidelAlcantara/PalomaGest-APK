@@ -4,6 +4,26 @@ Historial de versiones publicadas del APK de Android.
 
 ---
 
+## [4.28.0] — 2026-12-08
+
+### 🧬 Fase B de la V5 «Genética»: tu palomar habla de números
+
+- **COI de cada paloma**: coeficiente de consanguinidad calculado con el algoritmo
+  tabular sobre 5 generaciones de tu genealogía — tarjeta «Genética» en el perfil con
+  los ancestros comunes que lo causan y sección propia en el PDF exportado.
+- **Planificador de cruces** (Reproducción → botón ADN): eliges la paloma ancla y la
+  app evalúa TODAS las parejas posibles, las ordena de MENOS a MÁS consanguinidad y
+  **explica cada recomendación** (ancestros compartidos, COI esperado de la camada,
+  aviso de mismo linaje). Informa, nunca bloquea.
+- **Pedigrí de 5 generaciones**: bisabuelos y tatarabuelos (31 posiciones) en el árbol
+  del perfil como sección plegable «Profundidad de línea» y en el PDF certificado.
+- **COI de la camada en el formulario de cría**: el número exacto junto al aviso de
+  parentesco de siempre, antes de registrar el cruce.
+- **Linaje y fenotipo**: linaje de cría, color de ojo y patrón de plumaje editables en
+  el perfil de cada ejemplar (sincronizan offline como el resto).
+
+---
+
 ## [4.27.0] — 2026-12-07
 
 ### 🌍 La app habla dos idiomas · 👥 y tu palomar puede tener equipo (Fase A de la V5)
