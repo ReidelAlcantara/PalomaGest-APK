@@ -4,6 +4,29 @@ Historial de versiones publicadas del APK de Android.
 
 ---
 
+## [4.27.0] — 2026-12-07
+
+### 🌍 La app habla dos idiomas · 👥 y tu palomar puede tener equipo (Fase A de la V5)
+
+- **Idioma / Language**: Configuración → Sistema → «Idioma / Language» — Español o
+  English con **selección manual** (no el idioma del teléfono), el cambio se aplica
+  **al instante** sin recargar la sesión y queda guardado en tu dispositivo. El menú,
+  el dashboard y la Configuración ya están traducidos; las pantallas internas de los
+  módulos se bilingüizan por bloques en las versiones siguientes.
+- **Equipo del Palomar (Pro)**: invita a un cuidador con un **código de un solo uso**
+  (vence en 7 días) — Configuración → Sistema → «Equipo del Palomar» → «Invitar
+  cuidador» y comparte el código. El cuidador lo canjea en su propia cuenta
+  («Unirse a un palomar») y **registra capturas en tu palomar desde su dispositivo**:
+  tú las ves al instante y recibes una notificación cada vez que él registra.
+- **El cuidador tiene permisos acotados**: lee tu palomar y registra capturas, PERO
+  jamás ve tus finanzas ni borra nada; puedes **revocar su acceso cuando quieras** y el
+  corte es inmediato. Su modo es online (el registro como cuidador necesita conexión) y
+  sus datos offline propios siguen siendo suyos.
+- Cimientos técnicos V5: esquema de datos extendido por adición (migración reversible
+  que no toca ninguna tabla v4) y suite de pruebas ampliada a 1.119.
+
+---
+
 ## [4.26.0] — 2026-12-06
 
 ### 🎓 Nuevo: tour de bienvenida al abrir la app por primera vez
