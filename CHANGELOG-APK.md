@@ -4,6 +4,38 @@ Historial de versiones publicadas del APK de Android.
 
 ---
 
+## [4.29.0] — 2026-12-09
+
+### 🗓️ Fase C de la V5 «Salud 2.0»: de tratar a prevenir y a competir limpio
+
+- **Calendario Sanitario Anual** (Tratamientos → pestaña Prevención): planes preventivos
+  recurrentes para todo el palomar o un grupo (vacunación paramixo anual, desparasitación
+  pre-temporada, ciclos contra la tricomoniasis) con próxima cita visible, pausa/reanudación
+  y **recordatorio automático por el bot de Telegram** — el mismo pipeline que ya te avisa
+  las dosis, sin configurar nada.
+- **Período de Retirada** (la pieza que exige todo organizador): cada medicamento del
+  vademécum trae sus días de retirada (orientativos: 10 para antimicrobianos, siguiendo la
+  referencia del sector; ajustables a tu federación). Al registrar un tratamiento, la app
+  marca la ventana en la que el ejemplar no compite: chip «⛔ Retirada hasta…» en la tarjeta,
+  ficha con fecha de liberación y tarjeta «Salud» en el perfil con los días restantes.
+- **La compuerta de competición queda montada y probada**: la inscripción a torneos
+  (Fase E de la V5) usará esta ventana para avisar y bloquear — la regla ya está viva en
+  el motor, con pruebas de bloqueo y liberación exacta al vencer.
+- **Botiquín de medicamentos (plan Pro)**: frascos y sobres con fecha de vencimiento,
+  avisos de «por vencer/vencido» y consumo que se descuenta solo al registrar tratamientos
+  (un curso consume una unidad del lote más próximo a vencer).
+- **Biblioteca médica ampliada**: las 9 fichas de enfermedades pasan a 14, cada una con
+  prevención y guía por temporada (pre-temporada, cría u otoño), y el catálogo de
+  medicamentos trae vía de administración y retirada.
+- **Historia clínica consolidada** en la ficha de cada ejemplar: retirada activa,
+  tratamientos activos y del historial, últimos episodios y próximas citas preventivas que
+  le aplican — sobre el historial permanente de siempre, sin duplicar nada.
+- **Técnica**: migración aditiva reversible validada en rama efímera de Neon; los
+  tratamientos siguen offline-first (protocolos y botiquín son funciones online declaradas)
+  y la suite de pruebas creció a 1.220 (antes 1.150).
+
+---
+
 ## [4.28.0] — 2026-12-08
 
 ### 🧬 Fase B de la V5 «Genética»: tu palomar habla de números
