@@ -4,6 +4,38 @@ Historial de versiones publicadas del APK de Android.
 
 ---
 
+## [4.32.0] — 2026-12-12
+
+### 🏪 Fase F de la V5 «Comunidad»: el mercado se vuelve una plaza de verdad
+
+- **Subastas temporales** (Compra-Venta → pestaña Comunidad): subasta con precio
+  inicial y cierre temporal (1 h a 30 días); la primera puja vale desde inicial +
+  incremento y cada puja en los últimos 2 minutos EXTIENDE el cierre otros 2 minutos
+  — nadie dispara en la campana. Publicar es Pro; **pujar es gratis**.
+- **Ganador notificado por el bot**: al vencer el cierre, la app cierra la subasta, fija
+  la puja ganadora y el ganador recibe el aviso «Subasta ganada» por Telegram.
+- **Reputación de verdad**: tras confirmar el pago, el ganador valora al vendedor y el
+  vendedor al ganador (1-5 estrellas + comentario) — el promedio como vendedor se ve EN
+  cada anuncio del mercado y en cada subasta. La subasta ganada y no pagada deja
+  constancia y afecta la reputación del comprador.
+- **Perfil público del palomar (Pro)**: tu página /loft/tu-palomar con portada, hasta 6
+  ejemplares destacados, estadísticas de temporada (con el ranking de velocidad en m/min)
+  e insignias — compártela por WhatsApp/Telegram con previsualización de enlace.
+- **Insignias por hitos reales**: 5 categorías (Palomar, Capturas, Pedigrí, Salud,
+  Competición) × 4 niveles bronce-diamante, desbloqueadas por USAR la app de verdad (10
+  palomas, 10 capturas, 5 camadas…). Botón «Evaluar hitos», vitrina con progreso al
+  próximo nivel y aviso del bot al desbloquear.
+- **«Se busca» comunitario**: alerta de paloma perdida por zona (texto libre, jamás
+  coordenadas), anillo o color y foto — visible para toda la comunidad; márcala
+  «¡Apareció!» al recuperarla. Free mantiene 2 alertas activas.
+- **Anuncios destacados del mercado (Pro)**: tu anuncio encabeza la tira «Destacados»
+  durante 7 días y caduca solo.
+- **Técnica**: migración 100% aditiva y reversible (deriva CERO contra el esquema);
+  suite de 1.383 pruebas verde; actualización in-app directa con verificación de
+  integridad (misma firma, misma sesión).
+
+---
+
 ## [4.31.0] — 2026-12-12
 
 ### 🏛️ Fase E de la V5 «Liga digital y clubes»: el club completo dentro de la app
