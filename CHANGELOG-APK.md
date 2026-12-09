@@ -4,6 +4,27 @@ Historial de versiones publicadas del APK de Android.
 
 ---
 
+## [4.31.0] — 2026-12-12
+
+### 🏛️ Fase E de la V5 «Liga digital y clubes»: el club completo dentro de la app
+
+- **Clubes digitales** (Competiciones → pestaña Clubes): funda tu club con slug público
+  (la dirección de su página pública), reglamento y localidad; los miembros entran por
+  **código de invitación** de 8 caracteres (un solo uso, 7 días de vida).
+- **Torneos de temporada**: puntuación configurable por posición (por defecto 1º=10 ·
+  2º=6 · 3º=4), jornadas con fecha y punto de suelta (solo el nombre), cierre y carga
+  de resultados por el organizador.
+- **Tabla de posiciones EN VIVO**: se recalcula con cada carga de resultados — puntos,
+  medallero de victorias y desempates deportivos; la misma tabla sirve la página pública
+  del club para compartir.
+- **La compuerta de retirada EN USO**: la inscripción de un ejemplar al torneo queda
+  bloqueada durante su ventana de retirada, con el medicamento y la fecha exacta de
+  liberación — la pieza que exige todo organizador de torneos.
+- **Auditoría de resultados**: cada carga queda registrada (quién, cuándo, resumen) —
+  la confianza del club es parte del contrato.
+
+---
+
 ## [4.30.1] — 2026-12-11
 
 ### 🐛 Corrección: pestañas «Prevención» y «Stock» cargando indefinidamente
