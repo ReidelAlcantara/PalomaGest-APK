@@ -4,6 +4,30 @@ Historial de versiones publicadas del APK de Android.
 
 ---
 
+## [4.30.0] — 2026-12-10
+
+### ⚡ Fase D de la V5 «Capturas pro»: tus sueltas se organizan solas
+
+- **Temporadas y Jornadas** (Capturas → pestaña Temporadas): crea tu temporada y abre
+  jornadas con punto de suelta (solo el NOMBRE, jamás coordenadas — privacidad por
+  defecto), distancia y hora de suelta. El ciclo completo temporada → jornada → captura →
+  cierre funciona **sin conexión** y sincroniza al reconectar.
+- **Ranking de Velocidad**: cada captura dentro de una jornada con distancia y horas
+  computa su velocidad en **metros por minuto** — la app rankea tus seductores por
+  promedio y mejor marca, en la temporada y en cada jornada, offline con la misma
+  fórmula del servidor.
+- **Correlación clima en Estadísticas**: cada condición climática con sus capturas y la
+  velocidad promedio de las que tienen jornada, más viento por dirección y temperatura
+  por captura — la respuesta a «¿con qué clima rinde mi palomar?» está en tus datos.
+- **Rivalidades opt-in** en cada captura: marca el rival presente (texto libre) — tus
+  enfrentamientos quedan en tu cuenta (privados) y las Estadísticas los agrupan.
+- **Entrenamientos** (pestaña nueva): el diario de tus tiradas de preparación con el
+  grupo de ejemplares que participó, distancia y duración — offline como el resto.
+- **Compatibilidad total**: las capturas existentes caen en la «temporada por omisión»
+  sin reescribir nada; borrar una jornada deja sus capturas intactas (sueltas).
+
+---
+
 ## [4.29.0] — 2026-12-09
 
 ### 🗓️ Fase C de la V5 «Salud 2.0»: de tratar a prevenir y a competir limpio
