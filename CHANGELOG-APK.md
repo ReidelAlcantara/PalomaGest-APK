@@ -4,6 +4,22 @@ Historial de versiones publicadas del APK de Android.
 
 ---
 
+## [4.30.1] — 2026-12-11
+
+### 🐛 Corrección: pestañas «Prevención» y «Stock» cargando indefinidamente
+
+- **Reporte del dueño**: al abrir las pestañas Prevención (calendario sanitario) y Stock
+  (botiquín) del módulo Tratamientos, la sección quedaba cargando para siempre y el botón
+  «Nuevo plan / Nuevo lote» nunca se habilitaba — no se podía crear nada.
+- **Causa**: un bucle infinito de peticiones en el sistema de idiomas (la función de
+  traducción se recreaba en cada render y re-disparaba la carga). Corregido en la raíz:
+  ahora la sección carga al primer intento, el botón «Nuevo» queda habilitado y el
+  listado se pide una sola vez por visita.
+- **Prueba de regresión dedicada** (4 casos) verificada contra el código del bug; suite
+  completa 1.303 pruebas verde. Parche puro: sin cambios de datos ni migraciones.
+
+---
+
 ## [4.30.0] — 2026-12-10
 
 ### ⚡ Fase D de la V5 «Capturas pro»: tus sueltas se organizan solas
