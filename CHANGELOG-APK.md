@@ -4,6 +4,28 @@ Historial de versiones publicadas del APK de Android.
 
 ---
 
+## [4.33.0] — 2026-12-14
+
+### 🤖 Fase G de la V5 «Copiloto IA»: tu palomar ahora conversa
+
+- **Copiloto IA (P5-1)**: asistente en español sobre los datos REALES de tu cuenta —
+  pregunta «¿cómo va mi palomar?», «¿qué reproducciones tengo activas?», «¿cómo van
+  las capturas?», «¿cuánto he gastado este año?» y responde con agregaciones trazables
+  (nunca inventa). Disponible en la app (Dashboard → Copiloto IA) y en el bot de
+  Telegram con texto libre (cualquier mensaje que no sea comando).
+- **Informe semanal (P5-2)**: cada lunes a las 09:00 el bot te trae las tres señales
+  accionables — tendencia de capturas, alerta de consanguinidad (COI real de tus
+  parejas activas) y retiradas/botiquín por vencer.
+- **Análisis de foto (P5-3)**: valoración educativa de la foto del ejemplar (nitidez,
+  exposición, encuadre) con consejos para la ficha — la foto no se guarda ni sale del
+  servidor.
+- **Cruce explicado (P5-4)**: top-3 de parejas para un ejemplar con su COI y la
+  explicación legible de cada una (motor del planificador de genética).
+- **Pronóstico de temporada (P5-5)**: proyección estadística con intervalos, siempre
+  etiquetada como estimación — nunca promesa.
+- Plan Pro con 30 consultas/día (app y bot comparten el cuadro). Privacidad: la
+  pregunta nunca se guarda; auditoría sin datos personales (docs/COPILOTO-PRIVACIDAD.md).
+
 ## [4.32.1] — 2026-12-12
 
 ### 🏪 Fase F de la V5 «Comunidad»: el mercado se vuelve una plaza de verdad
