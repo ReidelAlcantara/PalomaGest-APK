@@ -4,9 +4,14 @@ Historial de versiones publicadas del APK de Android.
 
 ---
 
-## [4.32.0] — 2026-12-12
+## [4.32.1] — 2026-12-12
 
 ### 🏪 Fase F de la V5 «Comunidad»: el mercado se vuelve una plaza de verdad
+
+> Nota técnica: el pipeline de la 4.32.0 falló antes de firmar la APK (la nueva
+> página pública del palomar no era exportable al bundle estático); esta 4.32.1
+> es el primer release instalable de la Fase F — incluye el fix y, de propina,
+> los enlaces públicos compartidos desde la APK apuntan siempre al dominio web.
 
 - **Subastas temporales** (Compra-Venta → pestaña Comunidad): subasta con precio
   inicial y cierre temporal (1 h a 30 días); la primera puja vale desde inicial +
