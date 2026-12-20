@@ -4,6 +4,37 @@ Historial de versiones publicadas del APK de Android.
 
 ---
 
+## [5.0.0] — 2026-12-20
+
+### 🚀 LANZAMIENTO 5.0.0 — Fase H «Telemetría e integraciones»: tu palomar estrena chip/RFID, pistas GPS, API v1 y exportación a Excel
+
+> Nota: versiónCode **50000** (regla `major·10000 + minor·100 + patch`). Actualización in-app
+> directa desde la 4.33.0 (misma firma v2, misma sesión — no requiere desinstalar nada).
+
+- **Telemetría GPS (P7-2 — Capturas → pestaña Telemetría)**: importa la pista de tu reloj
+  (GPX 1.1 o KML) y la app resume la suelta — distancia, duración y desnivel con la misma
+  fórmula del servidor. El archivo original se guarda comprimido y puedes re-descargarlo
+  byte a byte tal como entró. Plan Free: 2 pistas; Pro: ilimitadas. (Función online: la
+  importación necesita conexión.)
+- **API v1 para tus scripts (P7-1 — Configuración → Sistema → «API e integraciones», Pro)**:
+  crea tokens de acceso personal y consulta tus palomas y capturas desde fuera de la app
+  con `Authorization: Bearer`. El token se muestra una sola vez al crearlo; puedes
+  revocarlo al instante. Guía completa en docs/API-V1.md del repo.
+- **Exportar a Excel (P7-3 — Configuración → Sistema, Pro)**: descarga tus palomas (con
+  anilla, chip, linaje y fenotipo) o tus capturas (con clima y velocidad m/min) en CSV
+  que se abre limpio en Excel — separador «;» y UTF-8.
+- **Chip/RFID en cada ejemplar (P7-4)**: campo opcional en el alta y el perfil del
+  ejemplar — la búsqueda del palomar también encuentra por chip, y funciona sin conexión
+  como el resto de la ficha.
+- **Tour V5**: el tutorial de bienvenida estrena la lámina del Copiloto IA y cuenta los
+  poderes V5 reales de cada módulo (ADN/COI, retirada, temporadas y velocidad, clubes y
+  tabla en vivo, subastas y perfil público).
+- **Landing del lanzamiento**: la portada pública presenta la transformación completa con
+  las cifras reales del producto (155 endpoints, 62 modelos, 4 canales).
+- **Técnica**: migración 100% aditiva y reversible (deriva CERO contra el esquema);
+  suite de 1.477 pruebas verde; i18n ES/EN. Con esta versión cierran las ocho fases
+  (A→H) del plan V5 — de gestor de registros a plataforma del deporte.
+
 ## [4.33.0] — 2026-12-14
 
 ### 🤖 Fase G de la V5 «Copiloto IA»: tu palomar ahora conversa
