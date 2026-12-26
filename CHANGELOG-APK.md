@@ -4,6 +4,25 @@ Historial de versiones publicadas del APK de Android.
 
 ---
 
+## [5.0.1] — 2026-12-26
+
+### 🔧 Corrección de la web tras el lanzamiento + actualizador verificado
+
+- **Web tras el lanzamiento**: si tenías la pestaña del navegador abierta durante la
+  publicación de la 5.0.0, la app podía quedar en «error de aplicación» con parpadeo
+  al arrancar y al entrar a cada módulo (los archivos de la versión vieja ya no
+  existían en el servidor). Ahora la app se recupera sola: detecta ese caso y
+  recarga la pestaña una sola vez de forma automática. (Esto era específico de la
+  pestaña web — la PWA y la APK nunca pasaron por ese bucle.)
+- **Actualizador in-app auditado y verificado**: el mecanismo de actualización de la
+  APK fue revisado de punta a punta y confirmado correcto — la huella de integridad
+  (SHA-256) se exige en tres capas, la descarga solo viene de GitHub Releases, y la
+  instalación queda confinada al almacenamiento privado de la app. Ahora además con
+  pruebas automatizadas en el CI (10 casos nuevos).
+- **Técnica**: suite completa de 1.496 pruebas en verde; ningún cambio de datos ni
+  de contratos. Actualización in-app directa desde la 5.0.0 (misma firma v2, misma
+  sesión).
+
 ## [5.0.0] — 2026-12-20
 
 ### 🚀 LANZAMIENTO 5.0.0 — Fase H «Telemetría e integraciones»: tu palomar estrena chip/RFID, pistas GPS, API v1 y exportación a Excel
